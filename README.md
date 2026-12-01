@@ -10,9 +10,9 @@ A paper-trading bot for the **[$2 Sprint: 6-Hour Solana Memecoin Paper-Trading B
 
 Simple and robust on purpose — the dev window is one small sample, so the bot avoids overfitting to its coins:
 
-- **Momentum entry:** a coin becomes a buy candidate only once it is mature (300+ slots since its `CreateEvent`) and its recent 40-slot tape shows real buying — net SOL inflow, at least 3 buys from at least 3 distinct wallets, price up 5–150% and sitting near its window high, with net inflow accelerating into the newer half of the window.
-- **Fixed size:** one 0.12 SOL buy per coin, no pyramiding. False starts cost little; the bot never concentrates in a single runner. At most 5 positions open at once.
-- **Exits:** whole-position sell on the first of stop-loss −18% vs cost, take-profit +35%, a 25% trailing stop (arms once the position peaks +10%), or a 1,000-slot max hold. Curves that complete are closed by the replay.
+- **Sniper entry:** a coin becomes a buy candidate only in its first 10 slots, and only if the launch looks clean — the creator has not sold, at most 6 distinct buyers piled in (a crowd smells like a bundled launch), net SOL is flowing in, and the price has not already run more than 50% above its create price.
+- **Fixed size:** one 0.08 SOL buy per coin, no pyramiding. False starts cost little; the bot never concentrates in a single runner. At most 5 positions open at once.
+- **Exits:** whole-position sell on the first of take-profit +15%, stop-loss −8%, a 12% trailing stop (arms once the position peaks +8%), a creator sell while held, or a 150-slot max hold. Curves that complete are closed by the replay.
 - **Guardrail pacing:** the run needs round trips on at least 20 coins, so if filled coins lag the slot pace the bot opens tiny 0.02 SOL probe round trips on liquid curves until it is back on pace.
 - **Deterministic:** no clock, no environment, no randomness — decisions come only from the replayed batch stream, so the two grading executions produce identical action logs.
 
