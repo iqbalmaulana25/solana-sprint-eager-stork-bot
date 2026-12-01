@@ -27,20 +27,20 @@ const CURVE_FEE = 0.0125; // protocol + creator fee share taken on a sell, appro
 
 // --- Tunable parameters (conservative, chosen for robustness, not dev-window fit) ---
 const MAX_AGE_SLOTS = 10; // oldest age (slots since CreateEvent) at which a first buy may be decided
-const MIN_BUYERS = 2; // distinct non-creator buyers seen before entry
-const MAX_BUYERS = 6; // more early buyers than this smells like a bundled launch
-const MIN_NET_SOL = 0.05; // net buy SOL (buys minus sells) over the early tape
-const MAX_RUNUP = 0.5; // price now vs create price, minus 1: skip coins that already ran away
+const MIN_BUYERS = 3; // distinct non-creator buyers seen before entry
+const MAX_BUYERS = 4; // more early buyers than this smells like a bundled launch
+const MIN_NET_SOL = 0.15; // net buy SOL (buys minus sells) over the early tape
+const MAX_RUNUP = 0.25; // price now vs create price, minus 1: skip coins that already ran away
 const MIN_RQ_SOL = 0.3; // curve real SOL bounds at entry
 const MAX_RQ_SOL = 30;
 const STAKE_SOL = 0.08; // SOL per buy (one buy per position)
 const MIN_BUY_SOL = 0.01; // smallest buy worth sending (guardrail round-trip floor)
 const BUY_SLIP_BPS = 10_000; // wide open: a fast snipe must not be refused for latency moves
 const STOP_LOSS = 0.08; // exit when close value < cost * (1 - STOP_LOSS)
-const TAKE_PROFIT = 0.15; // exit when close value > cost * (1 + TAKE_PROFIT)
-const TRAIL = 0.12; // trailing stop from peak value
-const TRAIL_ARM = 0.08; // trailing stop arms once peak >= cost * (1 + TRAIL_ARM)
-const MAX_HOLD_SLOTS = 150; // exit after this many slots held
+const TAKE_PROFIT = 0.40; // exit when close value > cost * (1 + TAKE_PROFIT)
+const TRAIL = 0.15; // trailing stop from peak value
+const TRAIL_ARM = 0.10; // trailing stop arms once peak >= cost * (1 + TRAIL_ARM)
+const MAX_HOLD_SLOTS = 300; // exit after this many slots held
 const COOLDOWN_SLOTS = 100; // slots to wait after an exit before re-buying the same curve
 const MAX_ENTRIES_PER_COIN = 1; // snipe each launch at most once
 // Guardrail pacing (20 coins minimum; pace against an assumed ~54k-slot 6h window).
