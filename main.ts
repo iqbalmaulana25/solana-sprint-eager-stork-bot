@@ -40,7 +40,7 @@ const STOP_LOSS = 0.08; // exit when close value < cost * (1 - STOP_LOSS)
 const TAKE_PROFIT = 0.40; // exit when close value > cost * (1 + TAKE_PROFIT)
 const TRAIL = 0.15; // trailing stop from peak value
 const TRAIL_ARM = 0.10; // trailing stop arms once peak >= cost * (1 + TRAIL_ARM)
-const MAX_HOLD_SLOTS = 150; // exit after this many slots held
+const MAX_HOLD_SLOTS = 300; // exit after this many slots held
 const COOLDOWN_SLOTS = 100; // slots to wait after an exit before re-buying the same curve
 const MAX_ENTRIES_PER_COIN = 1; // snipe each launch at most once
 // Guardrail pacing (20 coins minimum; pace against an assumed ~54k-slot 6h window).
